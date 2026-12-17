@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choisir le calcul · PCA en 3D</title>
+<meta name="description" content="Compute Engine, GKE, Cloud Run, fonctions : du plus contrôlé au plus géré.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>:root{--acc:#1a73e8}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../../index.html"><i></i>PCA en 3D</a><span class="crumb"><a href="../index.html">Section 1 · Concevoir et planifier</a> › Notion</span><span class="pn"><a href="../../../sections/s1/exigences-techniques/index.html">← Exigences techniques</a><a href="../../../sections/s1/stockage/index.html">Concevoir le stockage →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>Concevoir les systèmes de calcul</h1>
+<p>Un escalier du plus contrôlé au plus géré : regardez chaque plateforme réagir à la nuit et au pic.</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+<div class="row-n spd"><label class="sl" for="spd">Vitesse</label><input type="range" id="spd" min="0.25" max="2" step="0.25" value="1"><output id="spdv" for="spd">1×</output><span class="spdh">plus lent ← → plus rapide (animations et visite guidée)</span></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<section class="band sec alt">
+<div class="wrap">
+<h2>Choisir en trois questions</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Question</th><th>Si oui</th><th>Sinon</th></tr></thead>
+<tbody>
+<tr><td>Faut-il contrôler l’OS, des pilotes, des licences liées au matériel ?</td><td>Compute Engine</td><td>Question suivante</td></tr>
+<tr><td>L’application est-elle un ensemble de conteneurs qui a besoin de Kubernetes (état, réseau fin, opérateurs) ?</td><td>GKE (Autopilot si on ne veut pas gérer les nœuds)</td><td>Question suivante</td></tr>
+<tr><td>Est-ce un service HTTP ou un job sans état ?</td><td>Cloud Run</td><td>Cloud Run functions pour un code court déclenché par un événement</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 (1.3 et 2.3) ; études de cas EHR Healthcare, Altostrat et Cymbal ColdChain.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../../sections/s1/exigences-techniques/index.html">← Exigences techniques</a><a href="../../../sections/s1/stockage/index.html">Concevoir le stockage →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../../assets/vendor/three.min.js"></script>
+<script src="../../../assets/vendor/OrbitControls.js"></script>
+<script src="../../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

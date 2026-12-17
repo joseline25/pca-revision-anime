@@ -1,0 +1,15 @@
+<section class="band sec alt">
+<div class="wrap">
+<h2>Mécanismes de fiabilité</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problème</th><th>Mécanisme</th><th>Sur Google Cloud</th></tr></thead>
+<tbody>
+<tr><td>Perte d’une instance ou d’une zone</td><td>Redondance, autoréparation</td><td>Groupes d’instances régionaux, GKE régional, Cloud SQL HA</td></tr>
+<tr><td>Pic de trafic</td><td>File, autoscaling borné, délestage</td><td>Pub/Sub, Cloud Tasks, autoscaling, Cloud Armor (limitation de débit)</td></tr>
+<tr><td>Dépendance lente</td><td>Délais, attente exponentielle, disjoncteur</td><td>Bibliothèques clientes, maillage de services (Cloud Service Mesh)</td></tr>
+<tr><td>Fonction secondaire en panne</td><td>Dégradation progressive</td><td>Conception applicative, cache (Memorystore, Cloud CDN)</td></tr>
+<tr><td>Savoir si le service est assez fiable</td><td>SLO et budget d’erreur</td><td>Cloud Monitoring (SLO, alertes de consommation)</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 (1.2, 4.3 et 6.6) ; étude de cas Cymbal ColdChain.</p>
+</div>
+</section>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Données et conformité · PCA en 3D</title>
+<meta name="description" content="Chiffrement, clés, données sensibles, réglementations, journaux d’audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>:root{--acc:#188038}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../../index.html"><i></i>PCA en 3D</a><span class="crumb"><a href="../index.html">Section 3 · Sécurité et conformité</a> › Notion</span><span class="pn"><a href="../../../sections/s3/iam/index.html">← IAM</a><a href="../../../sections/s3/index.html">Retour à la section 3 →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>Sécurité des données et conformité légale</h1>
+<p>Un coffre en couches : chiffrement, contrôle des clés, masquage et preuve d’audit.</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+<div class="row-n spd"><label class="sl" for="spd">Vitesse</label><input type="range" id="spd" min="0.25" max="2" step="0.25" value="1"><output id="spdv" for="spd">1×</output><span class="spdh">plus lent ← → plus rapide (animations et visite guidée)</span></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<section class="band sec alt">
+<div class="wrap">
+<h2>Niveaux de contrôle des clés</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Option</th><th>Où est la clé</th><th>Quand la choisir</th></tr></thead>
+<tbody>
+<tr><td>Clés gérées par Google</td><td>Chez Google, gérées par Google</td><td>Par défaut, sans exigence particulière</td></tr>
+<tr><td>CMEK (Cloud KMS)</td><td>Dans votre projet KMS</td><td>Exigence de contrôle, de rotation ou de révocation</td></tr>
+<tr><td>Cloud HSM</td><td>Module matériel certifié FIPS 140-2 niveau 3</td><td>Réglementation qui impose un HSM</td></tr>
+<tr><td>Cloud EKM</td><td>Hors de Google, chez un partenaire</td><td>La clé ne doit jamais être chez le fournisseur de cloud</td></tr>
+<tr><td>CSEK</td><td>Fournie par vous à chaque appel</td><td>Cas rares, Cloud Storage et Compute Engine seulement</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 (3.1 et 3.2) ; études de cas Cymbal ColdChain et KnightMotives.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../../sections/s3/iam/index.html">← IAM</a><a href="../../../sections/s3/index.html">Retour à la section 3 →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../../assets/vendor/three.min.js"></script>
+<script src="../../../assets/vendor/OrbitControls.js"></script>
+<script src="../../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

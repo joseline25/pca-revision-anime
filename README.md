@@ -12,6 +12,9 @@ Site en ligne : https://joseline25.github.io/pca-revision-3d/
 | Sections 1 à 6 du guide d’examen v6.1 | `sections/s1` … `sections/s6` |
 | Études de cas : EHR Healthcare, KnightMotives, Altostrat Media, Cymbal Retail | `cas/ehr`, `cas/knightmotives`, `cas/altostrat`, `cas/retail` |
 | Bonus formation : Cymbal ColdChain | `cas/coldchain` |
+| 20 notions (GKE, Cloud Storage, IAM, bases de données, réseaux…), rangées dans leur section | `sections/sN/<notion>` |
+
+Chaque page a un curseur **Vitesse** (0,25× à 2×) qui règle les animations et la visite guidée ; le réglage est mémorisé dans le navigateur.
 
 ## Organisation du code
 
@@ -25,7 +28,7 @@ Site en ligne : https://joseline25.github.io/pca-revision-3d/
 ## Modifier ou ajouter une page
 
 1. Créez `src/<id>.js` et `src/<id>.html` en copiant une page existante.
-2. Ajoutez l’entrée dans la liste `PAGES` de `src/build.py`.
+2. Ajoutez l’entrée dans la liste `PAGES` (section, étude de cas) ou `NOTIONS` (avec sa section `parent`) de `src/build.py`.
 3. Lancez `python3 src/build.py` depuis la racine, puis ouvrez `index.html` dans un navigateur.
 4. Commitez et poussez : GitHub Pages publie la branche `main`.
 

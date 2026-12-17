@@ -1,0 +1,14 @@
+<section class="band sec alt">
+<div class="wrap">
+<h2>Comparer les stratégies</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Stratégie</th><th>Coût en plus</th><th>Retour arrière</th><th>Risque exposé</th></tr></thead>
+<tbody>
+<tr><td>Rolling</td><td>Aucun ou faible</td><td>Lent (nouveau rolling)</td><td>Grandit à mesure que les instances changent</td></tr>
+<tr><td>Blue-green</td><td>Double environnement pendant la bascule</td><td>Instantané</td><td>Tous les utilisateurs d’un coup</td></tr>
+<tr><td>Canary</td><td>Faible</td><td>Rapide (remettre 0 %)</td><td>Limité à la part du trafic canary</td></tr>
+<tr><td>Recréer (arrêt puis démarrage)</td><td>Aucun</td><td>Lent</td><td>Interruption de service</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 (5.1 et 6.3) ; études de cas Cymbal ColdChain et Altostrat.</p>
+</div>
+</section>

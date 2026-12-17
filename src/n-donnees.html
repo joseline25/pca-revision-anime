@@ -1,0 +1,15 @@
+<section class="band sec alt">
+<div class="wrap">
+<h2>Niveaux de contrôle des clés</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Option</th><th>Où est la clé</th><th>Quand la choisir</th></tr></thead>
+<tbody>
+<tr><td>Clés gérées par Google</td><td>Chez Google, gérées par Google</td><td>Par défaut, sans exigence particulière</td></tr>
+<tr><td>CMEK (Cloud KMS)</td><td>Dans votre projet KMS</td><td>Exigence de contrôle, de rotation ou de révocation</td></tr>
+<tr><td>Cloud HSM</td><td>Module matériel certifié FIPS 140-2 niveau 3</td><td>Réglementation qui impose un HSM</td></tr>
+<tr><td>Cloud EKM</td><td>Hors de Google, chez un partenaire</td><td>La clé ne doit jamais être chez le fournisseur de cloud</td></tr>
+<tr><td>CSEK</td><td>Fournie par vous à chaque appel</td><td>Cas rares, Cloud Storage et Compute Engine seulement</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 (3.1 et 3.2) ; études de cas Cymbal ColdChain et KnightMotives.</p>
+</div>
+</section>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exigences techniques · PCA en 3D</title>
+<meta name="description" content="Disponibilité, scalabilité, fiabilité, performance, RPO et RTO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>:root{--acc:#1a73e8}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../../index.html"><i></i>PCA en 3D</a><span class="crumb"><a href="../index.html">Section 1 · Concevoir et planifier</a> › Notion</span><span class="pn"><a href="../../../sections/s1/exigences-metier/index.html">← Exigences métier</a><a href="../../../sections/s1/calcul/index.html">Choisir le calcul →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>Concevoir pour les exigences techniques</h1>
+<p>Zones, régions, instances qui se multiplient : on voit ce que veut dire « haute disponibilité » et « scalabilité ».</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+<div class="row-n spd"><label class="sl" for="spd">Vitesse</label><input type="range" id="spd" min="0.25" max="2" step="0.25" value="1"><output id="spdv" for="spd">1×</output><span class="spdh">plus lent ← → plus rapide (animations et visite guidée)</span></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<section class="band sec alt">
+<div class="wrap">
+<h2>Repères chiffrés</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Exigence</th><th>Ce que ça implique</th><th>Piste de décision</th></tr></thead>
+<tbody>
+<tr><td>99,9 % (≈ 43,8 min d’arrêt par mois)</td><td>Résister à la perte d’une instance et souvent d’une zone</td><td>Ressources régionales multizones</td></tr>
+<tr><td>99,99 % (≈ 4,4 min par mois)</td><td>Aucune intervention humaine dans la bascule</td><td>Multizone avec bascule automatique, souvent multirégion pour les données</td></tr>
+<tr><td>Pics de trafic imprévisibles</td><td>Capacité élastique</td><td>Autoscaling horizontal, serverless, file Pub/Sub en tampon</td></tr>
+<tr><td>Utilisateurs sur plusieurs continents</td><td>Latence réseau</td><td>Load balancer mondial, Cloud CDN, déploiement multirégion</td></tr>
+<tr><td>RPO proche de zéro</td><td>Pas de perte de transaction</td><td>Réplication synchrone (Spanner multirégional, Cloud SQL HA dans la région)</td></tr>
+<tr><td>RTO de quelques minutes</td><td>Bascule rapide</td><td>Warm standby ou actif-actif, bascule automatisée</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 (1.2) ; études de cas EHR Healthcare et Cymbal ColdChain. Durées calculées sur un mois moyen de 30,4 jours.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../../sections/s1/exigences-metier/index.html">← Exigences métier</a><a href="../../../sections/s1/calcul/index.html">Choisir le calcul →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../../assets/vendor/three.min.js"></script>
+<script src="../../../assets/vendor/OrbitControls.js"></script>
+<script src="../../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

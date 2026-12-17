@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Run et serverless · PCA en 3D</title>
+<meta name="description" content="Révisions, instances de 0 à N, concurrence, répartition du trafic, événements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>:root{--acc:#0b8a7d}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../../index.html"><i></i>PCA en 3D</a><span class="crumb"><a href="../index.html">Section 2 · Gérer et provisionner l’infrastructure</a> › Notion</span><span class="pn"><a href="../../../sections/s2/cloud-storage/index.html">← Cloud Storage</a><a href="../../../sections/s2/load-balancing/index.html">Load balancing →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>Cloud Run et le serverless</h1>
+<p>Des conteneurs qui apparaissent à la demande et disparaissent quand il n’y a plus rien à faire.</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+<div class="row-n spd"><label class="sl" for="spd">Vitesse</label><input type="range" id="spd" min="0.25" max="2" step="0.25" value="1"><output id="spdv" for="spd">1×</output><span class="spdh">plus lent ← → plus rapide (animations et visite guidée)</span></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<section class="band sec alt">
+<div class="wrap">
+<h2>Serverless : quel produit ?</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Besoin</th><th>Produit</th></tr></thead>
+<tbody>
+<tr><td>API ou site web dans un conteneur, trafic variable</td><td>Service Cloud Run</td></tr>
+<tr><td>Traitement par lots qui se termine (export nocturne)</td><td>Job Cloud Run</td></tr>
+<tr><td>Quelques lignes de code déclenchées par un événement</td><td>Cloud Run functions</td></tr>
+<tr><td>Réagir à un dépôt dans Cloud Storage</td><td>Eventarc vers un service ou une fonction</td></tr>
+<tr><td>Lancer une tâche toutes les nuits</td><td>Cloud Scheduler vers un job Cloud Run</td></tr>
+<tr><td>Kubernetes complet, état, réseau fin</td><td>GKE (pas Cloud Run)</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 (2.3) ; étude de cas Altostrat.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../../sections/s2/cloud-storage/index.html">← Cloud Storage</a><a href="../../../sections/s2/load-balancing/index.html">Load balancing →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../../assets/vendor/three.min.js"></script>
+<script src="../../../assets/vendor/OrbitControls.js"></script>
+<script src="../../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

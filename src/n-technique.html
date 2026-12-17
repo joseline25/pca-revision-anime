@@ -1,0 +1,16 @@
+<section class="band sec alt">
+<div class="wrap">
+<h2>Repères chiffrés</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Exigence</th><th>Ce que ça implique</th><th>Piste de décision</th></tr></thead>
+<tbody>
+<tr><td>99,9 % (≈ 43,8 min d’arrêt par mois)</td><td>Résister à la perte d’une instance et souvent d’une zone</td><td>Ressources régionales multizones</td></tr>
+<tr><td>99,99 % (≈ 4,4 min par mois)</td><td>Aucune intervention humaine dans la bascule</td><td>Multizone avec bascule automatique, souvent multirégion pour les données</td></tr>
+<tr><td>Pics de trafic imprévisibles</td><td>Capacité élastique</td><td>Autoscaling horizontal, serverless, file Pub/Sub en tampon</td></tr>
+<tr><td>Utilisateurs sur plusieurs continents</td><td>Latence réseau</td><td>Load balancer mondial, Cloud CDN, déploiement multirégion</td></tr>
+<tr><td>RPO proche de zéro</td><td>Pas de perte de transaction</td><td>Réplication synchrone (Spanner multirégional, Cloud SQL HA dans la région)</td></tr>
+<tr><td>RTO de quelques minutes</td><td>Bascule rapide</td><td>Warm standby ou actif-actif, bascule automatisée</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 (1.2) ; études de cas EHR Healthcare et Cymbal ColdChain. Durées calculées sur un mois moyen de 30,4 jours.</p>
+</div>
+</section>

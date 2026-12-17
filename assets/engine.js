@@ -3,7 +3,8 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const has3d=!!(window.THREE&&THREE.OrbitControls);
 const pane=$("pane"),nav=$("nav"),snav=$("snav"),view=$("view"),labelsEl=$("labels");
-let cur="all",scen="normal",auto=false,last=0,sT=0,T=0,goal=null,built=false;
+let cur="all",scen="normal",auto=false,last=0,sT=0,T=0,goal=null,built=false,speed=1;
+try{speed=Math.min(2,Math.max(0.25,+localStorage.getItem("pca-speed")||1))}catch(e){}
 let R,scene,cam,ctl;
 const pick=[],mats=[],flows=[],LB=[],groups=[],tracers=[],spin=[];
 const inStr=(str,id)=>(str||"").split(" ").includes(id);
@@ -75,6 +76,9 @@ function setAuto(v){auto=v;last=T;const p=$("play");p.textContent=v?"Pause":"Vis
 nav.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setAuto(false);show(b.dataset.s)});
 snav.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="play"){const v=!auto;if(v&&scen!=="normal")show(cur);setAuto(v);return}setAuto(false);runScen(b.dataset.c)});
 show("all");
+const spd=$("spd"),spdv=$("spdv");
+if(spd){const fmt=v=>String(v).replace(".",",")+"×";spd.value=speed;spdv.textContent=fmt(speed);
+  spd.addEventListener("input",()=>{speed=+spd.value;spdv.textContent=fmt(speed);try{localStorage.setItem("pca-speed",speed)}catch(e){}})}
 
 if(has3d){
   $("boot").remove();
@@ -96,7 +100,7 @@ if(has3d){
     const t=a?b:(m.userData.edge?0.06:Math.min(b,0.13));m.material.opacity+=(t-m.material.opacity)*Math.min(dt*9,1);
     if(!m.userData.pk&&!m.userData.edge&&m.material.emissive){m.material.emissive.copy(m.material.color);m.material.emissiveIntensity=cur!=="all"&&a?0.16:0}}}
   function frame(now){
-    const dt=Math.min((now-prev)/1000,0.05);prev=now;T+=dt;const d=reduce?0:dt;
+    const dt=Math.max(0,Math.min((now-prev)/1000,0.05));prev=now;const ds=dt*speed;T+=ds;const d=reduce?0:ds;
     built=reduce||T>maxDelay+1;
     for(const g of groups){const p=reduce?1:Math.min(Math.max((T-g.userData.delay)/0.8,0),1);g.visible=p>0;g.position.y=(1-ease(p))*7}
     if(auto&&built&&T-last>8){last=T;const i=STEPS.findIndex(s=>s.id===cur);show(STEPS[(i+1)%STEPS.length].id)}

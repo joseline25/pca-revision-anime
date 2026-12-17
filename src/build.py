@@ -52,24 +52,93 @@ PAGES = [
       card="Bonus formation : IoT de la chaîne du froid, alertes en moins de 60 s, conformité pharma."),
 ]
 
+NOTIONS = [
+ # Section 1
+ dict(id="n-metier", parent="s1", slug="exigences-metier", short="Exigences métier", card="Objectifs, KPI, TCO, compromis : de la phrase du dirigeant à la décision technique.",
+      h1="Concevoir pour les exigences métier", lead="On part d’un objectif d’entreprise et on le suit jusqu’à une décision d’architecture mesurable."),
+ dict(id="n-technique", parent="s1", slug="exigences-techniques", short="Exigences techniques", card="Disponibilité, scalabilité, fiabilité, performance, RPO et RTO.",
+      h1="Concevoir pour les exigences techniques", lead="Zones, régions, instances qui se multiplient : on voit ce que veut dire « haute disponibilité » et « scalabilité »."),
+ dict(id="n-calcul", parent="s1", slug="calcul", short="Choisir le calcul", card="Compute Engine, GKE, Cloud Run, fonctions : du plus contrôlé au plus géré.",
+      h1="Concevoir les systèmes de calcul", lead="Un escalier du plus contrôlé au plus géré : regardez chaque plateforme réagir à la nuit et au pic."),
+ dict(id="n-stockage", parent="s1", slug="stockage", short="Concevoir le stockage", card="Objet, bloc, fichier, bases : choisir selon l’accès, puis gérer le cycle de vie.",
+      h1="Concevoir les systèmes de stockage", lead="Trois portes pour ranger les données (objet, bloc, fichier) et un cycle de vie à suivre."),
+ dict(id="n-bdd", parent="s1", slug="bases-de-donnees", short="Bases de données", card="Cloud SQL, AlloyDB, Spanner, Firestore, Bigtable, BigQuery, Memorystore.",
+      h1="Choisir sa base de données", lead="Un arbre de décision en 3D : chaque cas d’usage descend les branches jusqu’à la bonne base."),
+ dict(id="n-reseaux", parent="s1", slug="reseaux", short="Concevoir les réseaux", card="VPC, sous-réseaux, pare-feu, VPC partagé, appairage, accès privé.",
+      h1="Concevoir les réseaux", lead="Un VPC, ses sous-réseaux et ses portes : regardez les paquets passer, être bloqués ou contourner Internet."),
+ dict(id="n-migration", parent="s1", slug="migration", short="Planifier la migration", card="Évaluer, planifier, déployer, optimiser ; les stratégies de migration.",
+      h1="Planifier une migration", lead="Le chemin de migration de Google Cloud en quatre étapes, vague après vague."),
+ # Section 2
+ dict(id="n-gke", parent="s2", slug="gke", short="GKE", card="Plan de contrôle, nœuds, pods, services, autoscaling, Autopilot.",
+      h1="GKE : Kubernetes géré par Google", lead="Un cluster vu de l’intérieur : les pods se multiplient, les nœuds s’ajoutent, les mises à jour roulent."),
+ dict(id="n-gcs", parent="s2", slug="cloud-storage", short="Cloud Storage", card="Buckets, classes, emplacements, cycle de vie, URL signées, versionnage.",
+      h1="Cloud Storage en détail", lead="Des buckets, des objets et leurs règles : accès, protection, cycle de vie et emplacements."),
+ dict(id="n-run", parent="s2", slug="cloud-run", short="Cloud Run et serverless", card="Révisions, instances de 0 à N, concurrence, répartition du trafic, événements.",
+      h1="Cloud Run et le serverless", lead="Des conteneurs qui apparaissent à la demande et disparaissent quand il n’y a plus rien à faire."),
+ dict(id="n-lb", parent="s2", slug="load-balancing", short="Load balancing", card="Application ou réseau, externe ou interne, mondial ou régional, contrôles d’état.",
+      h1="Cloud Load Balancing", lead="Le bon load balancer selon la couche, la portée et l’exposition ; regardez le trafic se réorienter."),
+ dict(id="n-hybride", parent="s2", slug="vpn-interconnect", short="VPN et Interconnect", card="VPN HA, Interconnect dédié et partenaire, Cross-Cloud, Cloud Router.",
+      h1="Connectivité hybride : VPN et Interconnect", lead="Relier le site au cloud : débit, fiabilité, coût et routage BGP, d’après vos modules 13 et 14."),
+ dict(id="n-pubsub", parent="s2", slug="pubsub-dataflow", short="Pub/Sub et Dataflow", card="Sujets, abonnements, traitement en flux, fenêtres, lettres mortes.",
+      h1="Pub/Sub et Dataflow : les pipelines de données", lead="Des messages qui s’accumulent, se traitent par fenêtres et finissent dans BigQuery."),
+ # Section 3
+ dict(id="n-iam", parent="s3", slug="iam", short="IAM", card="Qui, peut faire quoi, sur quelle ressource : principaux, rôles, stratégies.",
+      h1="IAM : qui peut faire quoi, et où", lead="Suivez une requête pendant que Google Cloud vérifie l’identité, les refus puis les autorisations."),
+ dict(id="n-donnees", parent="s3", slug="donnees-et-conformite", short="Données et conformité", card="Chiffrement, clés, données sensibles, réglementations, journaux d’audit.",
+      h1="Sécurité des données et conformité légale", lead="Un coffre en couches : chiffrement, contrôle des clés, masquage et preuve d’audit."),
+ # Section 4
+ dict(id="n-proctech", parent="s4", slug="processus-techniques", short="Processus techniques", card="Cycle de vie du logiciel, tests, dépannage, analyse des causes.",
+      h1="Analyser et définir les processus techniques", lead="Le cycle de vie du logiciel, étape par étape, et ce qui se passe quand un bug arrive en production."),
+ dict(id="n-procmetier", parent="s4", slug="processus-metier", short="Processus métier", card="Parties prenantes, gestion du changement, compétences, décisions.",
+      h1="Analyser et définir les processus métier", lead="Les personnes autour de l’architecture : qui décide, qui est touché, comment on fait adopter le changement."),
+ dict(id="n-couts", parent="s4", slug="couts", short="Facturation et coûts", card="Compte de facturation, budgets, labels, remises, VM Spot.",
+      h1="Facturation et optimisation des coûts", lead="Suivez l’argent : des projets au compte de facturation, des budgets aux remises."),
+ # Section 5
+ dict(id="n-devops", parent="s5", slug="devops", short="DevOps et releases", card="Rolling, blue-green, canary, GitOps et infrastructure en code.",
+      h1="Développement et opérations", lead="Trois façons de mettre en production, côte à côte, et la chaîne qui les automatise."),
+ # Section 6
+ dict(id="n-fiab", parent="s6", slug="fiabilite", short="Concevoir pour la fiabilité", card="Redondance, surcharge, dépendances lentes, dégradation progressive.",
+      h1="Concevoir pour la fiabilité", lead="Un service soumis à la surcharge et aux pannes de ses dépendances, et les mécanismes qui le protègent."),
+]
+SEC = {p["id"]: p for p in PAGES}
+for n in NOTIONS:
+    n["path"] = f'sections/{n["parent"]}/{n["slug"]}'; n["acc"] = SEC[n["parent"]]["acc"]; n["kind"] = "Notion"
+
 def link(p, rel, label):
     return f'<a href="{rel}{p["path"]}/index.html">{label}</a>'
 
 tpl = rd("template.html")
-for i, p in enumerate(PAGES):
-    if not os.path.exists(os.path.join(SRC, p["id"] + ".js")):
-        print("manque", p["id"]); continue
-    R = "../../"
-    prev = link(PAGES[i-1], R, "← " + PAGES[i-1]["short"]) if i else ""
-    nxt = link(PAGES[i+1], R, PAGES[i+1]["short"] + " →") if i + 1 < len(PAGES) else ""
+def render(p, R, crumb, prev, nxt, below):
     out = tpl
-    for k, v in dict(TITLE=p["short"], DESC=html.escape(p["card"]), ACC=p["acc"], R=R, CRUMB=html.escape(p["kind"]),
-                     PREV=prev, NEXT=nxt, H1=p["h1"], LEAD=p["lead"], BELOW=rd(p["id"] + ".html")).items():
-        out = out.replace("{" + k + "}", v)
+    for k, v in dict(TITLE=p["short"], DESC=html.escape(p["card"]), ACC=p["acc"], R=R, CRUMB=crumb,
+                     PREV=prev, NXT=nxt, H1=p["h1"], LEAD=p["lead"], BELOW=below).items():
+        out = out.replace("{" + ("NEXT" if k == "NXT" else k) + "}", v)
     d = os.path.join(ROOT, p["path"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(out)
     open(os.path.join(d, "scene.js"), "w", encoding="utf-8").write(rd(p["id"] + ".js") + "\nstart();\n")
     print("ok", p["path"])
+
+have = lambda p: os.path.exists(os.path.join(SRC, p["id"] + ".js"))
+for i, p in enumerate(PAGES):
+    R = "../../"
+    prev = link(PAGES[i-1], R, "← " + PAGES[i-1]["short"]) if i else ""
+    nxt = link(PAGES[i+1], R, PAGES[i+1]["short"] + " →") if i + 1 < len(PAGES) else ""
+    below = rd(p["id"] + ".html")
+    kids = [n for n in NOTIONS if n["parent"] == p["id"] and have(n)]
+    if kids:
+        cards = "".join(f'<a href="{n["slug"]}/index.html"><b>{n["short"]}</b><span>{n["card"]}</span></a>' for n in kids)
+        below = (f'<section class="band sec"><div class="wrap"><h2>Notions de cette section</h2>'
+                 f'<p class="lead">Une scène animée par notion, pour approfondir.</p><div class="nl">{cards}</div></div></section>') + below
+    render(p, R, html.escape(p["kind"]), prev, nxt, below)
+
+for p in NOTIONS:
+    if not have(p): print("manque", p["id"]); continue
+    sib = [n for n in NOTIONS if n["parent"] == p["parent"] and have(n)]; i = sib.index(p); par = SEC[p["parent"]]
+    R = "../../../"
+    prev = (link(sib[i-1], R, "← " + sib[i-1]["short"]) if i else link(par, R, "← " + par["kind"]))
+    nxt = link(sib[i+1], R, sib[i+1]["short"] + " →") if i + 1 < len(sib) else link(par, R, "Retour à la " + par["kind"].lower() + " →")
+    crumb = f'<a href="../index.html">{par["kind"]} · {par["short"]}</a> › Notion'
+    render(p, R, crumb, prev, nxt, rd(p["id"] + ".html"))
 
 # accueil
 sec = [p for p in PAGES if p["kind"].startswith("Section")]
@@ -77,6 +146,8 @@ cas = [p for p in PAGES if not p["kind"].startswith("Section")]
 card = lambda p: (f'<a class="card" href="{p["path"]}/index.html" style="--c:{p["acc"]}"><span class="k">{p["kind"]}'
                   + (f' · ~{p["w"]} %' if p.get("w") else "") + f'</span><b>{p["short"]}</b><span class="d">{p["card"]}</span>'
                   + (f'<span class="wt"><i style="width:{p["w"]*4}%"></i></span>' if p.get("w") else "") + '</a>')
-home = rd("home.html").replace("{SECTIONS}", "".join(map(card, sec))).replace("{CASES}", "".join(map(card, cas)))
+idx = "".join(f'<div><span class="h">{s["kind"]} · {s["short"]}</span>' + "".join(
+        f'<a href="{n["path"]}/index.html" style="border-left:4px solid {s["acc"]}">{n["short"]}</a>' for n in NOTIONS if n["parent"] == s["id"] and have(n)) + '</div>' for s in sec)
+home = rd("home.html").replace("{SECTIONS}", "".join(map(card, sec))).replace("{CASES}", "".join(map(card, cas))).replace("{NOTIONS}", idx)
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
 print("ok index")
