@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gérer la mise en œuvre · PCA en 3D</title>
+<meta name="description" content="Conseiller les équipes, API, tests, outils de migration, SDK, émulateurs, infrastructure en code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{--acc:#8430ce}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../index.html"><i></i>PCA en 3D</a><span class="crumb">Section 5</span><span class="pn"><a href="../../sections/s4/index.html">← Processus techniques et métier</a><a href="../../sections/s6/index.html">Excellence opérationnelle →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>Section 5 : gérer la mise en œuvre</h1>
+<p>Du poste du développeur jusqu’aux API Google Cloud : outils, authentification, infrastructure en code et migration des données.</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<section class="band sec alt">
+<div class="wrap">
+<h2>Quel outil pour quelle situation ?</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Situation</th><th>Sous-section</th><th>Outil</th></tr></thead>
+<tbody>
+<tr><td>Lancer une commande rapide sans rien installer</td><td>5.2</td><td>Cloud Shell</td></tr>
+<tr><td>Développer et déboguer pour Kubernetes dans l’IDE</td><td>5.2</td><td>Cloud Code</td></tr>
+<tr><td>Tester du code Pub/Sub ou Firestore sans coût</td><td>5.2</td><td>Émulateur local</td></tr>
+<tr><td>Créer des environnements identiques et reproductibles</td><td>5.2</td><td>Terraform (ou Infrastructure Manager)</td></tr>
+<tr><td>Application sur Google Cloud qui appelle BigQuery</td><td>5.2</td><td>Bibliothèque cliente + compte de service attaché (ADC)</td></tr>
+<tr><td>Exposer des API à des partenaires avec quotas et analytique</td><td>5.1</td><td>Apigee</td></tr>
+<tr><td>Migrer MySQL avec un arrêt minimal</td><td>5.1</td><td>Database Migration Service (réplication continue)</td></tr>
+<tr><td>Copier des données depuis un autre cloud</td><td>5.1</td><td>Storage Transfer Service</td></tr>
+<tr><td>Des centaines de To et une connexion lente</td><td>5.1</td><td>Transfer Appliance</td></tr>
+<tr><td>Comprendre une erreur ou optimiser une configuration</td><td>5.1</td><td>Gemini Cloud Assist</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 ; études de cas EHR Healthcare, Altostrat et Cymbal ColdChain.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../sections/s4/index.html">← Processus techniques et métier</a><a href="../../sections/s6/index.html">Excellence opérationnelle →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/vendor/OrbitControls.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

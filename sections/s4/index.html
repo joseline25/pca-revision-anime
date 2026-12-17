@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Processus techniques et métier · PCA en 3D</title>
+<meta name="description" content="Cycle de développement, CI/CD, analyse des causes, reprise après sinistre, gestion du changement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{--acc:#e8710a}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../index.html"><i></i>PCA en 3D</a><span class="crumb">Section 4</span><span class="pn"><a href="../../sections/s3/index.html">← Sécurité et conformité</a><a href="../../sections/s5/index.html">Gérer la mise en œuvre →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>Section 4 : analyser et optimiser les processus</h1>
+<p>La boucle d’amélioration continue : du commit à la production, de l’incident au postmortem, et les processus métier qui l’entourent.</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<style>.dr4{display:grid;gap:10px}.dr4 .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center}.dr4 .b{height:28px;border-radius:6px;background:var(--acc);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;padding-left:10px;white-space:nowrap}</style>
+<section class="band sec alt">
+<div class="wrap">
+<h2>Choisir un modèle de reprise</h2>
+<p class="lead">Plus le RTO et le RPO exigés sont courts, plus le modèle est coûteux. La barre indique l’ordre de grandeur relatif du coût.</p>
+<div class="dr4">
+<div class="r"><b>Sauvegarde et restauration</b><div class="b" style="width:22%;min-width:140px">RTO/RPO : heures</div></div>
+<div class="r"><b>Pilot light</b><div class="b" style="width:42%;min-width:140px">RTO : dizaines de minutes</div></div>
+<div class="r"><b>Warm standby</b><div class="b" style="width:66%;min-width:140px">RTO : minutes</div></div>
+<div class="r"><b>Actif-actif multirégion</b><div class="b" style="width:100%;min-width:140px">RTO et RPO proches de zéro</div></div>
+</div>
+</div>
+</section>
+<section class="band sec">
+<div class="wrap">
+<h2>Situations typiques</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Situation dans l’énoncé</th><th>Sous-section</th><th>Bonne réponse</th></tr></thead>
+<tbody>
+<tr><td>Releases rares et risquées, retours arrière manuels</td><td>4.1</td><td>Pipeline CI/CD (Cloud Build, Cloud Deploy), canary, retour arrière automatique</td></tr>
+<tr><td>Mêmes pannes qui reviennent</td><td>4.1</td><td>Postmortems sans recherche de coupable, actions suivies dans le backlog</td></tr>
+<tr><td>RPO de quelques secondes, RTO de quelques minutes</td><td>4.1</td><td>Réplication continue et bascule automatisée (warm standby ou mieux)</td></tr>
+<tr><td>Équipe qui ne connaît pas Google Cloud</td><td>4.2</td><td>Plan de formation et montée en compétences, accompagnement du changement</td></tr>
+<tr><td>Passer d’investissements lourds à un coût à l’usage</td><td>4.2</td><td>Services managés et autoscaling ; remises sur engagement pour la charge de base</td></tr>
+<tr><td>Vérifier la résistance avant un lancement</td><td>4.3</td><td>Tests de charge, chaos engineering limité, tests d’intrusion</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 ; études de cas EHR Healthcare, KnightMotives et Cymbal ColdChain. Ordres de grandeur indicatifs.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../sections/s3/index.html">← Sécurité et conformité</a><a href="../../sections/s5/index.html">Gérer la mise en œuvre →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/vendor/OrbitControls.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

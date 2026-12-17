@@ -1,0 +1,31 @@
+<section class="band sec alt">
+<div class="wrap">
+<h2>De l’exigence à la décision</h2>
+<p class="lead">Chaque exigence de l’étude de cas correspond à un élément visible dans la scène.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Exigence</th><th>Dans la scène</th><th>Décision d’architecture</th></tr></thead>
+<tbody>
+<tr><td>Automatiser l’enrichissement du catalogue</td><td><span class="dot" style="background:#1a73e8"></span>Atelier IA</td><td>Gemini et Imagen sur Vertex AI, déclenchés dès l’arrivée des fiches</td></tr>
+<tr><td>Garder un humain dans la boucle</td><td><span class="dot" style="background:#1e8e3e"></span>Relecture humaine</td><td>Interface d’approbation avant toute mise à jour du catalogue</td></tr>
+<tr><td>Améliorer la découverte des produits</td><td><span class="dot" style="background:#e8710a"></span>Vertex AI Search for commerce</td><td>Recherche sémantique et recommandations sur le catalogue enrichi</td></tr>
+<tr><td>Plus d’engagement et de conversion</td><td><span class="dot" style="background:#8430ce"></span>Agent conversationnel</td><td>Agent de commerce conversationnel sur le site et l’application</td></tr>
+<tr><td>Réduire les coûts du centre d’appels</td><td><span class="dot" style="background:#d01884"></span>Centre de contact</td><td>Conversational Agents qui prend les commandes, Agent Assist pour les conseillers</td></tr>
+<tr><td>Réduire les coûts d’hébergement du datacenter</td><td><span class="dot" style="background:#3367d6"></span>Bases managées</td><td>Migration vers Cloud SQL, Memorystore et GKE</td></tr>
+<tr><td>Sécurité et conformité des données clients</td><td><span class="dot" style="background:#1a73e8"></span>Périmètre VPC-SC</td><td>IAM au moindre privilège, VPC Service Controls, Sensitive Data Protection</td></tr>
+<tr><td>Tenir la charge et la croissance</td><td><span class="dot" style="background:#8430ce"></span>Réplicas GKE</td><td>Autoscaling du front, services managés pour la recherche et l’agent</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band sec">
+<div class="wrap">
+<h2>Au centre d’appels : avant et après</h2>
+<p class="lead">Le même appel, deux parcours. C’est là que se joue l’exigence de réduction des coûts de personnel.</p>
+<div class="flowrow"><span class="k">Avant</span><span class="s">Appel</span><span class="a">→</span><span class="s">SVI qui route</span><span class="a">→</span><span class="s">Transfert à un conseiller</span><span class="a">→</span><span class="s">Saisie manuelle de la commande</span></div>
+<div class="flowrow after"><span class="k">Après</span><span class="s">Appel ou chat</span><span class="a">→</span><span class="s">Agent virtuel qui comprend</span><span class="a">→</span><span class="s">Commande passée directement</span><span class="a">→</span><span class="s">Conseiller avec Agent Assist si besoin</span></div>
+<p class="src">Sources : étude de cas Cymbal Retail (examen de renouvellement Professional Cloud Architect) ; documentation Google Cloud de Vertex AI Search for commerce (agent de commerce conversationnel, modèle à deux API) et de Customer Engagement Suite.</p>
+</div>
+</section>

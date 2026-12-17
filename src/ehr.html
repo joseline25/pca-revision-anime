@@ -1,0 +1,21 @@
+<section class="band sec alt">
+<div class="wrap">
+<h2>De l’exigence à la décision</h2>
+<p class="lead">Les huit exigences métier et sept exigences techniques de l’étude de cas, reliées à la scène.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Exigence</th><th>Dans la scène</th><th>Décision d’architecture</th></tr></thead>
+<tbody>
+<tr><td>Intégrer les nouveaux assureurs au plus vite</td><td><span class="dot" style="background:#d01884"></span>Apigee</td><td>API gérées, ingestion standardisée (Pub/Sub, Dataflow)</td></tr>
+<tr><td>99,9 % de disponibilité pour les systèmes clients</td><td><span class="dot" style="background:#3367d6"></span>GKE prod (3 zones)</td><td>GKE régional, Cloud SQL haute disponibilité, load balancer mondial</td></tr>
+<tr><td>Visibilité centralisée et action proactive</td><td><span class="dot" style="background:#5f6368"></span>Supervision</td><td>Cloud Monitoring, Cloud Logging, alertes sur les SLO</td></tr>
+<tr><td>Analyses et prédictions sur les tendances</td><td><span class="dot" style="background:#f9ab00"></span>BigQuery, Vertex AI</td><td>Entrepôt BigQuery, modèles Vertex AI ou BigQuery ML</td></tr>
+<tr><td>Réduire la latence pour tous les clients</td><td><span class="dot" style="background:#0b8a7d"></span>Load balancer + CDN</td><td>Point d’entrée mondial, Cloud CDN</td></tr>
+<tr><td>Rester conforme à la réglementation</td><td><span class="dot" style="background:#5f6368"></span>Journaux</td><td>IAM au moindre privilège, chiffrement, journaux d’audit, régions adaptées</td></tr>
+<tr><td>Réduire les coûts d’administration</td><td><span class="dot" style="background:#1a73e8"></span>Bases managées</td><td>Cloud SQL, Memorystore, GKE au lieu de serveurs à gérer</td></tr>
+<tr><td>Garder les interfaces historiques des assureurs</td><td><span class="dot" style="background:#c99700"></span>Assureurs</td><td>Elles restent sur site, joignables depuis le cloud par Interconnect</td></tr>
+<tr><td>Connexion sécurisée et performante site ↔ cloud</td><td><span class="dot" style="background:#12a4b8"></span>Interconnect</td><td>Cloud Interconnect redondant, VPN HA en secours</td></tr>
+<tr><td>Plusieurs environnements de conteneurs, gérés de façon cohérente</td><td><span class="dot" style="background:#3367d6"></span>Flotte GKE</td><td>Fleets, Config Sync, Cloud Deploy, Terraform</td></tr>
+</tbody></table></div>
+<p class="src">Source : étude de cas EHR Healthcare (guide Professional Cloud Architect v6.1). Les décisions sont des propositions de révision, pas un corrigé officiel.</p>
+</div>
+</section>

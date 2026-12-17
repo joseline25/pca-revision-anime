@@ -1,0 +1,40 @@
+<style>.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}.row .k{font-weight:800}.bar{height:30px;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,48px)}.cols2 h3{font-size:20px;margin-bottom:12px}</style>
+<section class="band sec alt">
+<div class="wrap">
+<h2>De l’exigence à la décision, avec EHR Healthcare</h2>
+<p class="lead">Le réflexe à prendre pour les études de cas : repérer chaque exigence, la rattacher à une sous-section, puis choisir le service le plus simple qui y répond.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Exigence de l’étude de cas</th><th>Sous-section</th><th>Décision d’architecture</th></tr></thead>
+<tbody>
+<tr><td>Disponibilité minimale de 99,9 % pour les systèmes clients</td><td><span class="dot" style="background:#1e8e3e"></span>1.2</td><td>Clusters GKE régionaux, base en haute disponibilité régionale, load balancer global</td></tr>
+<tr><td>Connexion sécurisée et performante entre le site et Google Cloud</td><td><span class="dot" style="background:#f9ab00"></span>1.3</td><td>Cloud Interconnect dédié ou partenaire, Cloud VPN haute disponibilité en secours</td></tr>
+<tr><td>Gérer de façon cohérente plusieurs environnements de conteneurs</td><td><span class="dot" style="background:#f9ab00"></span>1.3</td><td>GKE avec gestion multicluster (fleets) et déploiement continu</td></tr>
+<tr><td>Le bail d’un datacenter arrive à échéance</td><td><span class="dot" style="background:#d93025"></span>1.4</td><td>Migrer ce site en premier, en rehost si le délai est court</td></tr>
+<tr><td>Maintenir les interfaces historiques avec les assureurs</td><td><span class="dot" style="background:#d93025"></span>1.4</td><td>Les laisser sur site, reliées par la connexion hybride</td></tr>
+<tr><td>Journalisation, rétention, monitoring et alertes cohérents</td><td><span class="dot" style="background:#1a73e8"></span>1.1</td><td>Cloud Logging et Cloud Monitoring, règles d’alerte au lieu d’e-mails ignorés</td></tr>
+<tr><td>Prédictions et rapports sur les tendances du secteur</td><td><span class="dot" style="background:#f9ab00"></span>1.3</td><td>BigQuery pour l’analytique, Vertex AI pour les prédictions</td></tr>
+<tr><td>Réduire les coûts d’administration</td><td><span class="dot" style="background:#1a73e8"></span>1.1</td><td>Services managés (GKE, Cloud SQL) plutôt que des VM à administrer</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="band sec">
+<div class="wrap">
+<h2>Les chiffres à connaître par cœur</h2>
+<p class="lead">Deux repères qui reviennent souvent en 1.2 et 1.3.</p>
+<div class="cols2">
+<div><h3>Indisponibilité autorisée par mois selon le SLA</h3>
+<div class="row"><span class="k">99 %</span><div class="bar" style="width:100%;background:#1e8e3e">438,3 min</div></div>
+<div class="row"><span class="k">99,9 %</span><div class="bar" style="width:max(10%,80px);background:#1e8e3e">43,8 min</div></div>
+<div class="row"><span class="k">99,95 %</span><div class="bar" style="width:max(5%,80px);background:#1e8e3e">21,9 min</div></div>
+<div class="row"><span class="k">99,99 %</span><div class="bar" style="width:max(1%,80px);background:#1e8e3e">4,4 min</div></div>
+</div>
+<div><h3>Classes Cloud Storage : durée minimale de stockage</h3>
+<div class="row"><span class="k">Standard</span><div class="bar" style="width:80px;background:#12a4b8">aucune</div></div>
+<div class="row"><span class="k">Nearline</span><div class="bar" style="width:max(8%,80px);background:#12a4b8">30 jours</div></div>
+<div class="row"><span class="k">Coldline</span><div class="bar" style="width:max(25%,80px);background:#12a4b8">90 jours</div></div>
+<div class="row"><span class="k">Archive</span><div class="bar" style="width:100%;background:#12a4b8">365 jours</div></div>
+</div>
+</div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 et étude de cas EHR Healthcare. Indisponibilité calculée sur un mois moyen de 30,4 jours.</p>
+</div>
+</section>

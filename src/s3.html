@@ -1,0 +1,22 @@
+<section class="band sec alt">
+<div class="wrap">
+<h2>Quel contrôle pour quelle menace ?</h2>
+<p class="lead">Chaque menace a sa couche de défense. Les questions d’examen décrivent souvent la menace sans nommer le service.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Menace ou exigence</th><th>Couche</th><th>Réponse attendue</th></tr></thead>
+<tbody>
+<tr><td>Un développeur a trop de droits</td><td><span class="dot" style="background:#c99700"></span>IAM</td><td>Rôle prédéfini au moindre privilège, accordé à un groupe</td></tr>
+<tr><td>Interdire les IP publiques sur toutes les VM</td><td><span class="dot" style="background:#c99700"></span>IAM</td><td>Règle d’administration au niveau de l’organisation</td></tr>
+<tr><td>Clés de compte de service dans le code</td><td><span class="dot" style="background:#1a73e8"></span>Identités</td><td>Workload Identity (GKE) ou Workload Identity Federation</td></tr>
+<tr><td>Accès des employés aux applications internes sans VPN</td><td><span class="dot" style="background:#1a73e8"></span>Identités</td><td>Identity-Aware Proxy</td></tr>
+<tr><td>Pouvoir rendre les données illisibles à tout moment</td><td><span class="dot" style="background:#c99700"></span>Données</td><td>CMEK dans Cloud KMS, ou Cloud EKM si la clé doit rester hors de Google</td></tr>
+<tr><td>Numéros de carte dans des journaux</td><td><span class="dot" style="background:#c99700"></span>Données</td><td>Sensitive Data Protection : découverte et masquage</td></tr>
+<tr><td>Copie de données BigQuery vers un projet personnel</td><td><span class="dot" style="background:#12a4b8"></span>Périmètre</td><td>VPC Service Controls</td></tr>
+<tr><td>Attaque DDoS ou injection SQL sur le site public</td><td><span class="dot" style="background:#12a4b8"></span>Périmètre</td><td>Cloud Armor devant le load balancer</td></tr>
+<tr><td>Image de conteneur non validée en production</td><td><span class="dot" style="background:#8430ce"></span>Chaîne logicielle</td><td>Binary Authorization avec attestations</td></tr>
+<tr><td>Données qui doivent rester dans l’UE</td><td><span class="dot" style="background:#5f6368"></span>Conformité</td><td>Règle d’emplacement des ressources, Assured Workloads</td></tr>
+<tr><td>Savoir quand le personnel Google accède aux données</td><td><span class="dot" style="background:#5f6368"></span>Conformité</td><td>Access Transparency (et Access Approval pour l’autoriser)</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 ; études de cas Cymbal ColdChain, EHR Healthcare et KnightMotives.</p>
+</div>
+</section>

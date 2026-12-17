@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KnightMotives Automotive · PCA en 3D</title>
+<meta name="description" content="Automobile : véhicules connectés, hybride, monétisation des données, véhicule autonome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{--acc:#d93025}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../index.html"><i></i>PCA en 3D</a><span class="crumb">Étude de cas</span><span class="pn"><a href="../../cas/ehr/index.html">← EHR Healthcare</a><a href="../../cas/altostrat/index.html">Altostrat Media →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>KnightMotives en 3D : du constructeur à l’expérience automobile</h1>
+<p>Véhicules connectés, usines, concessionnaires et plateforme de données : suivez les données depuis la route jusqu’aux modèles d’IA et à la monétisation.</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<section class="band sec alt">
+<div class="wrap">
+<h2>De l’exigence à la décision</h2>
+<p class="lead">Les exigences de l’étude de cas, reliées aux éléments de la scène.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Exigence</th><th>Dans la scène</th><th>Décision d’architecture</th></tr></thead>
+<tbody>
+<tr><td>Expérience cohérente avec IA sur tous les modèles</td><td><span class="dot" style="background:#d93025"></span>Véhicules</td><td>Plateforme logicielle commune, mises à jour OTA, Gemini pour les assistants</td></tr>
+<tr><td>Connectivité fiable en zone rurale</td><td><span class="dot" style="background:#d93025"></span>Zone rurale</td><td>Traitement local et tampon, ingestion tolérante aux rafales (Pub/Sub)</td></tr>
+<tr><td>Stratégie hybride, modernisation progressive</td><td><span class="dot" style="background:#80868b"></span>Usines et siège</td><td>Interconnect, API devant le mainframe et l’ERP, Google Distributed Cloud</td></tr>
+<tr><td>Données en silos, plateforme de données robuste</td><td><span class="dot" style="background:#f9ab00"></span>BigQuery + Dataplex</td><td>Entrepôt central gouverné, contrôles d’accès fins</td></tr>
+<tr><td>IA de pointe et simulation pour la conduite autonome</td><td><span class="dot" style="background:#8430ce"></span>Vertex AI, simulation</td><td>Vertex AI, TPU et GPU, simulation à grande échelle sur GKE</td></tr>
+<tr><td>Commande sur mesure fiable et transparente</td><td><span class="dot" style="background:#0b8a7d"></span>Commande en ligne</td><td>Application multizone, Spanner, suivi partagé, CRM</td></tr>
+<tr><td>Outils des concessionnaires sans nouveau matériel</td><td><span class="dot" style="background:#e8710a"></span>Concessionnaires</td><td>Applications web et API, rien à installer</td></tr>
+<tr><td>Monétiser les données</td><td><span class="dot" style="background:#188038"></span>Analytics Hub</td><td>Jeux de données anonymisés partagés, data clean rooms</td></tr>
+<tr><td>Sécurité après des fuites, RGPD</td><td><span class="dot" style="background:#3c4043"></span>Périmètre, SCC</td><td>Security Command Center, VPC Service Controls, régions UE, plan de réponse, formation</td></tr>
+<tr><td>Montée en compétences et communication métier-technique</td><td>Processus (section 4)</td><td>Programme de formation, gouvernance partagée</td></tr>
+</tbody></table></div>
+<p class="src">Source : étude de cas KnightMotives Automotive (guide Professional Cloud Architect v6.1). Les décisions sont des propositions de révision, pas un corrigé officiel.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../cas/ehr/index.html">← EHR Healthcare</a><a href="../../cas/altostrat/index.html">Altostrat Media →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/vendor/OrbitControls.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

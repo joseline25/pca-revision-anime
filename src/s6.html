@@ -1,0 +1,31 @@
+<style>.sl3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.sl3 div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}.sl3 b{display:block;font-size:24px;margin-bottom:4px;color:var(--acc)}</style>
+<section class="band sec alt">
+<div class="wrap">
+<h2>SLI, SLO, SLA et budget d’erreur</h2>
+<p class="lead">Quatre notions qui reviennent dans les questions sur l’exploitation.</p>
+<div class="sl3">
+<div><b>SLI</b>Ce que l’on mesure : la part de requêtes réussies, ou servies en moins de 300 ms.</div>
+<div><b>SLO</b>L’objectif interne sur ce SLI : 99,9 % des requêtes réussies sur 30 jours.</div>
+<div><b>SLA</b>L’engagement contractuel envers le client, avec pénalités : plus bas que le SLO.</div>
+<div><b>Budget d’erreur</b>100 % moins le SLO : avec 99,9 %, environ 43 minutes d’erreurs par mois à « dépenser ».</div>
+</div>
+</div>
+</section>
+<section class="band sec">
+<div class="wrap">
+<h2>Situations typiques</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Situation</th><th>Sous-section</th><th>Bonne réponse</th></tr></thead>
+<tbody>
+<tr><td>Alertes par e-mail ignorées</td><td>6.2</td><td>Règles d’alerte Cloud Monitoring basées sur les SLO, vers une astreinte</td></tr>
+<tr><td>Savoir quel microservice ralentit une requête</td><td>6.2</td><td>Cloud Trace (traçage distribué)</td></tr>
+<tr><td>Garder les tableaux de bord Prometheus</td><td>6.2</td><td>Managed Service for Prometheus</td></tr>
+<tr><td>Conserver certains journaux 7 ans</td><td>6.2</td><td>Routeur de journaux vers un bucket avec rétention, ou export vers Cloud Storage verrouillé</td></tr>
+<tr><td>Le budget d’erreur est épuisé</td><td>6.3</td><td>Geler les nouvelles fonctionnalités, prioriser la fiabilité</td></tr>
+<tr><td>Être prévenu d’un incident Google qui touche vos projets</td><td>6.4</td><td>Personalized Service Health</td></tr>
+<tr><td>Mesurer la performance de livraison des équipes</td><td>6.5</td><td>Métriques DORA</td></tr>
+<tr><td>Vérifier qu’un lancement tiendra la charge</td><td>6.6</td><td>Test de charge dans un environnement représentatif, quotas vérifiés</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 ; études de cas Cymbal ColdChain, Altostrat et EHR Healthcare. Budget d’erreur calculé sur un mois moyen de 30,4 jours.</p>
+</div>
+</section>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cymbal Retail · PCA en 3D</title>
+<meta name="description" content="Commerce : enrichissement du catalogue par l’IA, agent conversationnel, centre de contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{--acc:#8430ce}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../index.html"><i></i>PCA en 3D</a><span class="crumb">Étude de cas</span><span class="pn"><a href="../../cas/altostrat/index.html">← Altostrat Media</a><a href="../../cas/coldchain/index.html">Cymbal ColdChain →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>Cymbal Retail en 3D : de la fiche fournisseur à la vente conversationnelle</h1>
+<p>Suivez une fiche produit à travers l’atelier d’IA générative, puis une question client jusqu’à la bonne sélection de produits.</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<section class="band sec alt">
+<div class="wrap">
+<h2>De l’exigence à la décision</h2>
+<p class="lead">Chaque exigence de l’étude de cas correspond à un élément visible dans la scène.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Exigence</th><th>Dans la scène</th><th>Décision d’architecture</th></tr></thead>
+<tbody>
+<tr><td>Automatiser l’enrichissement du catalogue</td><td><span class="dot" style="background:#1a73e8"></span>Atelier IA</td><td>Gemini et Imagen sur Vertex AI, déclenchés dès l’arrivée des fiches</td></tr>
+<tr><td>Garder un humain dans la boucle</td><td><span class="dot" style="background:#1e8e3e"></span>Relecture humaine</td><td>Interface d’approbation avant toute mise à jour du catalogue</td></tr>
+<tr><td>Améliorer la découverte des produits</td><td><span class="dot" style="background:#e8710a"></span>Vertex AI Search for commerce</td><td>Recherche sémantique et recommandations sur le catalogue enrichi</td></tr>
+<tr><td>Plus d’engagement et de conversion</td><td><span class="dot" style="background:#8430ce"></span>Agent conversationnel</td><td>Agent de commerce conversationnel sur le site et l’application</td></tr>
+<tr><td>Réduire les coûts du centre d’appels</td><td><span class="dot" style="background:#d01884"></span>Centre de contact</td><td>Conversational Agents qui prend les commandes, Agent Assist pour les conseillers</td></tr>
+<tr><td>Réduire les coûts d’hébergement du datacenter</td><td><span class="dot" style="background:#3367d6"></span>Bases managées</td><td>Migration vers Cloud SQL, Memorystore et GKE</td></tr>
+<tr><td>Sécurité et conformité des données clients</td><td><span class="dot" style="background:#1a73e8"></span>Périmètre VPC-SC</td><td>IAM au moindre privilège, VPC Service Controls, Sensitive Data Protection</td></tr>
+<tr><td>Tenir la charge et la croissance</td><td><span class="dot" style="background:#8430ce"></span>Réplicas GKE</td><td>Autoscaling du front, services managés pour la recherche et l’agent</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band sec">
+<div class="wrap">
+<h2>Au centre d’appels : avant et après</h2>
+<p class="lead">Le même appel, deux parcours. C’est là que se joue l’exigence de réduction des coûts de personnel.</p>
+<div class="flowrow"><span class="k">Avant</span><span class="s">Appel</span><span class="a">→</span><span class="s">SVI qui route</span><span class="a">→</span><span class="s">Transfert à un conseiller</span><span class="a">→</span><span class="s">Saisie manuelle de la commande</span></div>
+<div class="flowrow after"><span class="k">Après</span><span class="s">Appel ou chat</span><span class="a">→</span><span class="s">Agent virtuel qui comprend</span><span class="a">→</span><span class="s">Commande passée directement</span><span class="a">→</span><span class="s">Conseiller avec Agent Assist si besoin</span></div>
+<p class="src">Sources : étude de cas Cymbal Retail (examen de renouvellement Professional Cloud Architect) ; documentation Google Cloud de Vertex AI Search for commerce (agent de commerce conversationnel, modèle à deux API) et de Customer Engagement Suite.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../cas/altostrat/index.html">← Altostrat Media</a><a href="../../cas/coldchain/index.html">Cymbal ColdChain →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/vendor/OrbitControls.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

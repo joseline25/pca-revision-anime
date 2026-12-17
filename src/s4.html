@@ -1,0 +1,29 @@
+<style>.dr4{display:grid;gap:10px}.dr4 .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center}.dr4 .b{height:28px;border-radius:6px;background:var(--acc);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;padding-left:10px;white-space:nowrap}</style>
+<section class="band sec alt">
+<div class="wrap">
+<h2>Choisir un modèle de reprise</h2>
+<p class="lead">Plus le RTO et le RPO exigés sont courts, plus le modèle est coûteux. La barre indique l’ordre de grandeur relatif du coût.</p>
+<div class="dr4">
+<div class="r"><b>Sauvegarde et restauration</b><div class="b" style="width:22%;min-width:140px">RTO/RPO : heures</div></div>
+<div class="r"><b>Pilot light</b><div class="b" style="width:42%;min-width:140px">RTO : dizaines de minutes</div></div>
+<div class="r"><b>Warm standby</b><div class="b" style="width:66%;min-width:140px">RTO : minutes</div></div>
+<div class="r"><b>Actif-actif multirégion</b><div class="b" style="width:100%;min-width:140px">RTO et RPO proches de zéro</div></div>
+</div>
+</div>
+</section>
+<section class="band sec">
+<div class="wrap">
+<h2>Situations typiques</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Situation dans l’énoncé</th><th>Sous-section</th><th>Bonne réponse</th></tr></thead>
+<tbody>
+<tr><td>Releases rares et risquées, retours arrière manuels</td><td>4.1</td><td>Pipeline CI/CD (Cloud Build, Cloud Deploy), canary, retour arrière automatique</td></tr>
+<tr><td>Mêmes pannes qui reviennent</td><td>4.1</td><td>Postmortems sans recherche de coupable, actions suivies dans le backlog</td></tr>
+<tr><td>RPO de quelques secondes, RTO de quelques minutes</td><td>4.1</td><td>Réplication continue et bascule automatisée (warm standby ou mieux)</td></tr>
+<tr><td>Équipe qui ne connaît pas Google Cloud</td><td>4.2</td><td>Plan de formation et montée en compétences, accompagnement du changement</td></tr>
+<tr><td>Passer d’investissements lourds à un coût à l’usage</td><td>4.2</td><td>Services managés et autoscaling ; remises sur engagement pour la charge de base</td></tr>
+<tr><td>Vérifier la résistance avant un lancement</td><td>4.3</td><td>Tests de charge, chaos engineering limité, tests d’intrusion</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 ; études de cas EHR Healthcare, KnightMotives et Cymbal ColdChain. Ordres de grandeur indicatifs.</p>
+</div>
+</section>

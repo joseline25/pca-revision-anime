@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gérer et provisionner l’infrastructure · PCA en 3D</title>
+<meta name="description" content="Topologies réseau, systèmes de stockage, calcul, Vertex AI et API d’IA prêtes à l’emploi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{--acc:#0b8a7d}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../index.html"><i></i>PCA en 3D</a><span class="crumb">Section 2</span><span class="pn"><a href="../../sections/s1/index.html">← Concevoir et planifier</a><a href="../../sections/s3/index.html">Sécurité et conformité →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>Section 2 : gérer et provisionner l’infrastructure</h1>
+<p>Réseaux, stockage, calcul et ML : on voit les paquets traverser le VPC, les objets changer de classe et les instances apparaître sous la charge.</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<section class="band sec alt">
+<div class="wrap">
+<h2>Quel service pour quel besoin ?</h2>
+<p class="lead">Les associations qui reviennent le plus souvent dans cette section.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Besoin</th><th>Domaine</th><th>Réponse attendue</th></tr></thead>
+<tbody>
+<tr><td>Relier un site avec un SLA de 99,99 % sans lien dédié</td><td><span class="dot" style="background:#12a4b8"></span>2.1</td><td>Cloud VPN haute disponibilité, deux tunnels, Cloud Router en BGP</td></tr>
+<tr><td>Gros débit privé et stable vers le site</td><td><span class="dot" style="background:#12a4b8"></span>2.1</td><td>Cloud Interconnect dédié (ou partenaire si pas de point de colocation)</td></tr>
+<tr><td>Centraliser le réseau de plusieurs projets</td><td><span class="dot" style="background:#1a73e8"></span>2.1</td><td>VPC partagé (projet hôte, projets de service)</td></tr>
+<tr><td>Une seule IP pour des utilisateurs du monde entier</td><td><span class="dot" style="background:#0b8a7d"></span>2.1</td><td>Load balancer d’application externe mondial, avec Cloud CDN si contenu statique</td></tr>
+<tr><td>VM sans IP publique qui doivent appeler Internet</td><td><span class="dot" style="background:#1a73e8"></span>2.1</td><td>Cloud NAT</td></tr>
+<tr><td>Archives consultées moins d’une fois par an</td><td><span class="dot" style="background:#f9ab00"></span>2.2</td><td>Cloud Storage Archive, règle de cycle de vie</td></tr>
+<tr><td>Système de fichiers partagé (NFS) pour des VM</td><td><span class="dot" style="background:#f9ab00"></span>2.2</td><td>Filestore</td></tr>
+<tr><td>Traitement par lots tolérant aux interruptions, au moindre coût</td><td><span class="dot" style="background:#e8710a"></span>2.3</td><td>VM Spot</td></tr>
+<tr><td>Conteneurs sans gérer de nœuds</td><td><span class="dot" style="background:#8430ce"></span>2.3</td><td>Cloud Run, ou GKE Autopilot pour Kubernetes</td></tr>
+<tr><td>Entraînement reproductible et déploiement d’un modèle</td><td><span class="dot" style="background:#d01884"></span>2.4</td><td>Vertex AI Pipelines, Model Registry, endpoint</td></tr>
+<tr><td>Extraire le texte de factures</td><td><span class="dot" style="background:#188038"></span>2.5</td><td>Document AI, pas de modèle personnalisé</td></tr>
+</tbody></table></div>
+<p class="src">Sources : guide d’examen Professional Cloud Architect v6.1 ; modules 13 (options de connectivité) et 14 (Cloud VPN) du cours.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../sections/s1/index.html">← Concevoir et planifier</a><a href="../../sections/s3/index.html">Sécurité et conformité →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/vendor/OrbitControls.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altostrat Media · PCA en 3D</title>
+<meta name="description" content="Médias : IA générative pour résumer, décrire et modérer, assistant conversationnel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{--acc:#e8710a}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="../../index.html"><i></i>PCA en 3D</a><span class="crumb">Étude de cas</span><span class="pn"><a href="../../cas/knightmotives/index.html">← KnightMotives Automotive</a><a href="../../cas/retail/index.html">Cymbal Retail →</a></span></nav>
+<section class="band">
+<div class="wrap">
+<header>
+<h1>Altostrat Media en 3D : une médiathèque augmentée par l’IA</h1>
+<p>Podcasts, vidéos et documentaires : ingestion hybride, résumés et métadonnées générés, modération, assistant conversationnel et coûts de stockage maîtrisés.</p>
+</header>
+<div class="stage">
+<div id="view"><div id="boot">Chargement de la scène 3D…</div><div id="labels"></div></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<div class="navs">
+<div class="row-n" id="nav" aria-label="Étapes"></div>
+<div class="row-n" id="snav" aria-label="Scénarios"></div>
+</div>
+<p class="hint">Faites glisser pour tourner autour de la scène, molette ou pincement pour zoomer, clic sur un élément pour l’expliquer. Les scénarios montrent comment l’architecture réagit.</p>
+</div>
+</section>
+<section class="band sec alt">
+<div class="wrap">
+<h2>De l’exigence à la décision</h2>
+<p class="lead">Les exigences de l’étude de cas, reliées aux éléments de la scène.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Exigence</th><th>Dans la scène</th><th>Décision d’architecture</th></tr></thead>
+<tbody>
+<tr><td>Accélérer et fiabiliser les workflows, sur cloud et sur site</td><td><span class="dot" style="background:#5f6368"></span>Opérations</td><td>Cloud Build, Cloud Deploy, flotte GKE gérée de façon centralisée</td></tr>
+<tr><td>Simplifier l’infrastructure pour déployer vite</td><td><span class="dot" style="background:#5f6368"></span>Opérations</td><td>Services managés, infrastructure en code, configuration commune (Config Sync)</td></tr>
+<tr><td>Coûts de stockage maîtrisés, haute disponibilité</td><td><span class="dot" style="background:#f9ab00"></span>Cloud Storage</td><td>Autoclass ou cycle de vie, bucket multirégional, Cloud CDN</td></tr>
+<tr><td>Langage naturel et support 24 h/24</td><td><span class="dot" style="background:#d01884"></span>Assistant</td><td>Agent conversationnel basé sur Gemini, ancré dans le catalogue</td></tr>
+<tr><td>Résumés automatiques des médias</td><td><span class="dot" style="background:#8430ce"></span>Gemini</td><td>Gemini multimodal déclenché par Cloud Run functions</td></tr>
+<tr><td>Métadonnées riches (NLP et vision)</td><td><span class="dot" style="background:#8430ce"></span>Gemini</td><td>Gemini, Speech-to-Text, Video Intelligence</td></tr>
+<tr><td>Détecter et filtrer les contenus inappropriés</td><td><span class="dot" style="background:#d93025"></span>Contrôle des contenus</td><td>Filtres de sécurité, classification, relecture humaine</td></tr>
+<tr><td>IA auditable et explicable</td><td><span class="dot" style="background:#d93025"></span>Contrôle des contenus</td><td>Journaux d’audit, évaluation et explications dans Vertex AI</td></tr>
+<tr><td>Tendances et stratégie de contenus</td><td><span class="dot" style="background:#0b8a7d"></span>BigQuery + Looker</td><td>Analyse sur place dans BigQuery, BigQuery ML</td></tr>
+<tr><td>Connectivité hybride sécurisée pour l’ingestion</td><td><span class="dot" style="background:#12a4b8"></span>Interconnect / VPN HA</td><td>Cloud Interconnect ou VPN haute disponibilité</td></tr>
+</tbody></table></div>
+<p class="src">Source : étude de cas Altostrat Media (version de l’examen de renouvellement Professional Cloud Architect). Les décisions sont des propositions de révision, pas un corrigé officiel.</p>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<div class="pn"><a href="../../cas/knightmotives/index.html">← KnightMotives Automotive</a><a href="../../cas/retail/index.html">Cymbal Retail →</a></div>
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Vérifiez toujours dans le guide d’examen officiel.</p>
+</div></footer>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/vendor/OrbitControls.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

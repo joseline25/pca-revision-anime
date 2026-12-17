@@ -1,0 +1,21 @@
+<section class="band sec alt">
+<div class="wrap">
+<h2>De l’exigence à la décision</h2>
+<p class="lead">Les exigences de l’étude de cas, reliées aux éléments de la scène.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Exigence</th><th>Dans la scène</th><th>Décision d’architecture</th></tr></thead>
+<tbody>
+<tr><td>Accélérer et fiabiliser les workflows, sur cloud et sur site</td><td><span class="dot" style="background:#5f6368"></span>Opérations</td><td>Cloud Build, Cloud Deploy, flotte GKE gérée de façon centralisée</td></tr>
+<tr><td>Simplifier l’infrastructure pour déployer vite</td><td><span class="dot" style="background:#5f6368"></span>Opérations</td><td>Services managés, infrastructure en code, configuration commune (Config Sync)</td></tr>
+<tr><td>Coûts de stockage maîtrisés, haute disponibilité</td><td><span class="dot" style="background:#f9ab00"></span>Cloud Storage</td><td>Autoclass ou cycle de vie, bucket multirégional, Cloud CDN</td></tr>
+<tr><td>Langage naturel et support 24 h/24</td><td><span class="dot" style="background:#d01884"></span>Assistant</td><td>Agent conversationnel basé sur Gemini, ancré dans le catalogue</td></tr>
+<tr><td>Résumés automatiques des médias</td><td><span class="dot" style="background:#8430ce"></span>Gemini</td><td>Gemini multimodal déclenché par Cloud Run functions</td></tr>
+<tr><td>Métadonnées riches (NLP et vision)</td><td><span class="dot" style="background:#8430ce"></span>Gemini</td><td>Gemini, Speech-to-Text, Video Intelligence</td></tr>
+<tr><td>Détecter et filtrer les contenus inappropriés</td><td><span class="dot" style="background:#d93025"></span>Contrôle des contenus</td><td>Filtres de sécurité, classification, relecture humaine</td></tr>
+<tr><td>IA auditable et explicable</td><td><span class="dot" style="background:#d93025"></span>Contrôle des contenus</td><td>Journaux d’audit, évaluation et explications dans Vertex AI</td></tr>
+<tr><td>Tendances et stratégie de contenus</td><td><span class="dot" style="background:#0b8a7d"></span>BigQuery + Looker</td><td>Analyse sur place dans BigQuery, BigQuery ML</td></tr>
+<tr><td>Connectivité hybride sécurisée pour l’ingestion</td><td><span class="dot" style="background:#12a4b8"></span>Interconnect / VPN HA</td><td>Cloud Interconnect ou VPN haute disponibilité</td></tr>
+</tbody></table></div>
+<p class="src">Source : étude de cas Altostrat Media (version de l’examen de renouvellement Professional Cloud Architect). Les décisions sont des propositions de révision, pas un corrigé officiel.</p>
+</div>
+</section>

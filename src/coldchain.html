@@ -1,0 +1,64 @@
+<section class="band sec">
+<div class="wrap">
+<h2>Les chiffres de l’étude de cas</h2>
+<p class="lead">Ce sont eux qui dimensionnent l’architecture : volume du flux, délai d’alerte, durée de conservation.</p>
+<div class="figs">
+<div><b>45 000</b><span>véhicules frigorifiques</span></div>
+<div><b>120</b><span>entrepôts frigorifiques automatisés</span></div>
+<div><b>5 à 30 s</b><span>entre deux mesures d’un capteur</span></div>
+<div><b>&lt; 60 s</b><span>pour alerter chauffeur et répartiteur</span></div>
+<div><b>7 ans</b><span>d’enregistrements d’audit immuables</span></div>
+<div><b>2,8 Po</b><span>de données sur baies SAN aujourd’hui</span></div>
+<div><b>&lt; 2 semaines</b><span>pour ouvrir une région, contre 6 mois</span></div>
+<div><b>−35 %</b><span>de coût de calcul inactif, au moins</span></div>
+<div><b>2030</b><span>objectif zéro émission nette</span></div>
+</div>
+</div>
+</section>
+
+<section class="band sec alt">
+<div class="wrap">
+<h2>De l’exigence à la décision</h2>
+<p class="lead">Chaque exigence de l’étude de cas correspond à un élément visible dans la scène.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Exigence</th><th>Dans la scène</th><th>Décision d’architecture</th></tr></thead>
+<tbody>
+<tr><td>Prédire les pannes des groupes frigorifiques</td><td><span class="dot" style="background:#8430ce"></span>Vertex AI</td><td>Modèle entraîné sur l’historique, prédiction en ligne appelée par Dataflow</td></tr>
+<tr><td>Alerter en moins de 60 s</td><td><span class="dot" style="background:#d93025"></span>GKE régional</td><td>Chemin 100 % streaming, SLO « alertes reçues en moins de 60 s »</td></tr>
+<tr><td>Absorber les rafales sans perte</td><td><span class="dot" style="background:#1a73e8"></span>Pub/Sub</td><td>Tampon managé et workers Dataflow en autoscaling</td></tr>
+<tr><td>S’étendre en Amérique du Nord et en Asie-Pacifique sans datacenter</td><td><span class="dot" style="background:#5f6368"></span>Observabilité et CI/CD</td><td>Mêmes modules Terraform déployés dans de nouvelles régions</td></tr>
+<tr><td>FDA 21 CFR Part 11, GDP, RGPD</td><td><span class="dot" style="background:#188038"></span>Périmètre VPC-SC</td><td>CMEK, VPC Service Controls, règles d’emplacement des ressources</td></tr>
+<tr><td>Audit immuable pendant 7 ans</td><td><span class="dot" style="background:#5f6368"></span>Cloud Storage + Bucket Lock</td><td>Règle de rétention de 7 ans, verrouillée</td></tr>
+<tr><td>Coût par expédition prévisible, 100 % des dépenses attribuées</td><td><span class="dot" style="background:#f9ab00"></span>BigQuery</td><td>Export de facturation, labels par unité métier</td></tr>
+<tr><td>Réduire de plus de 35 % le coût du calcul inactif</td><td><span class="dot" style="background:#0b8a7d"></span>Workers Dataflow, GKE</td><td>Autoscaling, scale-to-zero, VM Spot pour le batch</td></tr>
+<tr><td>Zéro émission nette en 2030</td><td><span class="dot" style="background:#1a73e8"></span>Région Google Cloud</td><td>Régions à fort taux d’énergie sans carbone, Carbon Footprint</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band sec">
+<div class="wrap">
+<h2>Où cette architecture se place dans la grille</h2>
+<p class="lead">La grille du projet note chaque pilier en trois niveaux : Novice (lift and shift), Compétent (standard cloud-native), Expert (niveau entreprise).</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Pilier</th><th>Niveau</th><th>Ce qui le justifie dans la scène</th></tr></thead>
+<tbody id="rub"></tbody>
+</table>
+</div>
+<p class="src">Sources : étude de cas Cymbal ColdChain et grille d’évaluation du projet PCA. Le retrait de Cloud IoT Core date d’août 2023.</p>
+</div>
+</section>
+<script>
+{const L=["Novice","Compétent","Expert"];
+const R=[["Excellence opérationnelle",3,"Infrastructure en code, Cloud Deploy en canary, retour arrière automatique quand le budget d’erreur se consomme, traçage distribué"],
+["Sécurité, confidentialité et conformité",3,"Workload Identity, Secret Manager, CMEK, VPC Service Controls, Cloud Armor, Bucket Lock, Security Command Center"],
+["Fiabilité",2,"Pub/Sub en tampon, GKE régional multizone, RTO et RPO définis. Pour viser Expert : actif-actif multirégion et chaos engineering"],
+["Optimisation des coûts",3,"Export de facturation vers BigQuery, coût par expédition, VM Spot"],
+["Optimisation des performances",3,"Pub/Sub et Dataflow en streaming, stockages spécialisés, cache Memorystore"],
+["Durabilité",2,"Régions à fort CFE, scale-to-zero, Carbon Footprint. Pour viser Expert : planifier le batch non urgent aux heures d’énergie renouvelable"]];
+document.getElementById("rub").innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td><div class="lv">${[1,2,3].map(i=>`<i class="${i<=r[1]?"on":""}"></i>`).join("")}</div><span class="lvl">${L[r[1]-1]}</span></td><td>${r[2]}</td></tr>`).join("")}
+</script>

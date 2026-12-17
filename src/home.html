@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCA en 3D · réviser le Professional Cloud Architect</title>
+<meta name="description" content="Site de révision de la certification Google Cloud Professional Cloud Architect : chaque section de l’examen et chaque étude de cas expliquée par une scène 3D animée où l’on voit circuler les données.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,56px);max-width:14ch;margin-bottom:16px}
+.hero p{font-size:18px;color:var(--mut);max-width:46ch;margin:0 0 20px}
+.how{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.how li{display:flex;gap:12px;align-items:baseline}
+.how b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.tower{display:flex;flex-direction:column-reverse;align-items:center;gap:6px;padding:20px 12px 0;background:var(--soft);border-radius:16px;border:1px solid var(--line)}
+.tower a{display:flex;justify-content:space-between;align-items:center;gap:10px;height:clamp(48px,7vh,64px);padding:0 16px;border-radius:8px;color:#fff;text-decoration:none;font-weight:600;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);transition:transform .2s}
+.tower a:hover{transform:translateY(-3px)}
+.tower a span:last-child{font-weight:800;white-space:nowrap}
+.tower .base{width:100%;height:18px;background:light-dark(#c9ccd1,#3a3f47);border-radius:6px 6px 0 0;margin-top:4px}
+.tower .cap{color:var(--mut);font-size:13px;padding:6px 0 10px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:12px;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--c);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card .k{font-size:13px;color:var(--mut);font-weight:600}
+.card b{font-size:21px;line-height:1.15}
+.card .d{color:var(--mut);font-size:15px}
+.card .wt{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:auto}
+.card .wt i{display:block;height:100%;border-radius:4px;background:var(--c)}
+h2.t{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html"><i></i>PCA en 3D</a><span class="crumb">Accueil</span></nav>
+
+<section class="band">
+<div class="wrap hero">
+<div>
+<h1>Réviser le Professional Cloud Architect en 3D</h1>
+<p>Chaque section de l’examen et chaque étude de cas devient une scène animée : on voit les données circuler, les services réagir aux pannes et aux pics, et on clique sur chaque élément pour l’expliquer.</p>
+<ol class="how">
+<li><b>1</b><span>Lancez la visite guidée, ou cliquez sur une étape.</span></li>
+<li><b>2</b><span>Déclenchez les scénarios : panne, pic de charge, attaque, migration.</span></li>
+<li><b>3</b><span>Lisez le piège d’examen et le tableau « exigence → décision ».</span></li>
+</ol>
+</div>
+<div class="tower" aria-label="Les 6 sections, largeur proportionnelle à leur poids dans l’examen">
+<div class="base"></div>
+<a href="sections/s1/index.html" style="width:100%;background:#1a73e8"><span>1. Concevoir et planifier</span><span>~25 %</span></a>
+<a href="sections/s2/index.html" style="width:84%;background:#0b8a7d"><span>2. Gérer et provisionner</span><span>~18 %</span></a>
+<a href="sections/s3/index.html" style="width:86%;background:#188038"><span>3. Sécurité et conformité</span><span>~19 %</span></a>
+<a href="sections/s4/index.html" style="width:76%;background:#e8710a"><span>4. Processus</span><span>~15 %</span></a>
+<a href="sections/s5/index.html" style="width:64%;background:#8430ce"><span>5. Mise en œuvre</span><span>~11 %</span></a>
+<a href="sections/s6/index.html" style="width:68%;background:#d93025"><span>6. Excellence opérationnelle</span><span>~12 %</span></a>
+<span class="cap">Largeur de chaque étage = poids de la section dans l’examen (guide v6.1)</span>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft);border-block:1px solid var(--line)">
+<div class="wrap">
+<h2 class="t">Les 6 sections de l’examen</h2>
+<p class="lead">Dans l’ordre du guide officiel. La barre indique le poids de chaque section.</p>
+<div class="grid">{SECTIONS}</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2 class="t">Les études de cas</h2>
+<p class="lead">Les quatre études de cas officielles, plus Cymbal ColdChain, utilisée en formation. Chaque exigence est reliée à une décision d’architecture visible dans la scène.</p>
+<div class="grid">{CASES}</div>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+<p>Projet personnel de révision pour la certification Google Cloud Professional Cloud Architect. Non affilié à Google ; les noms de produits appartiennent à leurs propriétaires. Les contenus résument le guide d’examen v6.1 et les études de cas : vérifiez toujours dans les documents officiels. Scènes 3D réalisées avec three.js (licence MIT).</p>
+</div></footer>
+</body>
+</html>
