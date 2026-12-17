@@ -1,4 +1,4 @@
-# PCA en 3D
+# PCA animé
 
 Site de révision de la certification **Google Cloud Professional Cloud Architect** : chaque section de l’examen et chaque étude de cas est expliquée par une scène 3D animée (three.js) où l’on voit circuler les données, avec des scénarios (panne, pic de charge, attaque, migration) et un tableau « exigence → décision ».
 
