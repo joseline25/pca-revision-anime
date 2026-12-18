@@ -137,3 +137,44 @@ export function writePage({ out, title, fig = "Fig 1", hint, readout, keys, capt
   writeFileSync(join(out, name), k.pageHtml({ title, theme, body, script: kitScript() + LIVE + live, width }));
   console.log("wrote", join(out, name));
 }
+
+// Boîte orientée quelconque (pièce inclinée) : 8 coins → chemins au format de solidSvg. Même code dans Node et dans la page.
+export const BOX3_SRC = `function box3(c, P) {
+  // c : 8 coins [x,y,z] ; 0-3 face « bas » dans l’ordre, 4-7 la même au-dessus
+  const F = [[0, 1, 2, 3], [4, 7, 6, 5], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]];
+  const ctr = [0, 1, 2].map((a) => c.reduce((s, p) => s + p[a], 0) / 8);
+  const { sinA, cosA, sinE, cosE } = cameraOf(P);
+  const view = [cosA * cosE, sinA * cosE, sinE];
+  const pr = c.map((p) => iso(p, P));
+  const vis = [], shades = [[], [], [], []], edges = new Map();
+  let top = "";
+  for (const f of F) {
+    const [a, b, d] = [c[f[0]], c[f[1]], c[f[3]]];
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+    let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const fc = [0, 1, 2].map((k) => (c[f[0]][k] + c[f[1]][k] + c[f[2]][k] + c[f[3]][k]) / 4);
+    if (n[0] * (fc[0] - ctr[0]) + n[1] * (fc[1] - ctr[1]) + n[2] * (fc[2] - ctr[2]) < 0) n = n.map((x) => -x);
+    const len = Math.hypot(...n) || 1; n = n.map((x) => x / len);
+    if (n[0] * view[0] + n[1] * view[1] + n[2] * view[2] <= 1e-6) continue;
+    const d2 = pathOf(f.map((i) => pr[i]), true);
+    if (n[2] > 0.7) top = d2;
+    else { const h = Math.hypot(n[0], n[1]) || 1, lit = ((n[0] / h) * -sinA + (n[1] / h) * cosA + 1) / 2; shades[Math.min(3, Math.max(0, Math.floor(lit * 4)))].push(d2); }
+    for (let i = 0; i < 4; i++) { const e = [f[i], f[(i + 1) % 4]].sort((x, y) => x - y).join("-"); edges.set(e, (edges.get(e) || 0) + 1); }
+  }
+  // contour : enveloppe convexe des coins projetés
+  const pts = pr.map((p) => [p[0], p[1]]).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], hi = [];
+  for (const p of pts) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of [...pts].reverse()) { while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+  const hull = pathOf([...lo.slice(0, -1), ...hi.slice(0, -1)], true);
+  const crease = [...edges].filter(([, n]) => n > 1).map(([e]) => { const [i, j] = e.split("-").map(Number); return pathOf([pr[i], pr[j]]); }).join("");
+  return { fill: hull, outline: hull, crease, top, shades: shades.map((s) => s.join("")) };
+}
+// pièce allongée entre deux points, de section w (horizontale) × h (verticale)
+function bar3(a, b, w, h, P) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * w / 2, ny = dx / l * w / 2;
+  const base = [[a[0] + nx, a[1] + ny, a[2]], [b[0] + nx, b[1] + ny, b[2]], [b[0] - nx, b[1] - ny, b[2]], [a[0] - nx, a[1] - ny, a[2]]];
+  return box3([...base, ...base.map((p) => [p[0], p[1], p[2] + h])], P);
+}`;
+export const { box3, bar3 } = new Function(...Object.keys(k), BOX3_SRC + "\nreturn { box3, bar3 };")(...Object.values(k));
