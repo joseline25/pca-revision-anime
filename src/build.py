@@ -104,12 +104,72 @@ SEC = {p["id"]: p for p in PAGES}
 for n in NOTIONS:
     n["path"] = f'sections/{n["parent"]}/{n["slug"]}'; n["acc"] = SEC[n["parent"]]["acc"]; n["kind"] = "Notion"
 
+# ---------- parcours « Apprendre pas à pas » (src/learn/*.py) ----------
+LEARN = {}
+LD = os.path.join(SRC, "learn")
+for f in sorted(os.listdir(LD)) if os.path.isdir(LD) else []:
+    if f.endswith(".py"):
+        g = {}; exec(open(os.path.join(LD, f), encoding="utf-8").read(), g); LEARN.update(g["LEARN"])
+
+esc = lambda t: html.escape(t, quote=True)
+def reveal(label, body):
+    return f'<details><summary>{label}</summary><div>{body}</div></details>'
+
+import random, hashlib
+def mix(opts, seed):
+    """Ordre des réponses stable d’une construction à l’autre, mais sans motif."""
+    o = list(opts); random.Random(int(hashlib.md5(seed.encode()).hexdigest(), 16)).shuffle(o); return o
+
+def learn_html(p):
+    L = LEARN.get(p["id"])
+    if not L: return ""
+    fig = os.path.exists(os.path.join(ROOT, p["path"], "figure", "index.html"))
+    parts, nav = [], []
+    def box(anchor, kicker, title, inner):
+        nav.append(f'<a href="#{anchor}">{kicker}</a>')
+        parts.append(f'<div class="lbox" id="{anchor}"><span class="k">{kicker}</span><h3>{title}</h3>{inner}</div>')
+    pre = L["pre"]
+    box("l-pre", "1 · Avant de lire", "Faites une prédiction",
+        f'<p class="q">{pre["q"]}</p><p>Notez votre réponse en une phrase avant d’ouvrir la suite : se tromper d’abord aide à retenir.</p>'
+        + (reveal("Un indice", pre["hint"]) if pre.get("hint") else "") + reveal("La réponse", pre["a"]))
+    steps = "".join(f'<li><div><h4>{st["t"]}</h4><p>{st["body"]}</p>'
+                    + (f'<p class="q">{st["q"]}</p>' + reveal("Vérifier", st["a"]) if st.get("q") else "") + '</div></li>' for st in L["steps"])
+    box("l-steps", "2 · Comprendre", "Le mécanisme, une étape à la fois",
+        '<p>Lisez une étape, répondez à sa question de tête, puis vérifiez avant de passer à la suivante.</p>' + f'<ol class="steps">{steps}</ol>')
+    if fig and L.get("fig"):
+        F = L["fig"]
+        box("l-fig", "3 · Manipuler", F.get("title", "La machine qui fait le travail"),
+            f'<p>{F["intro"]}</p><p class="q">{F["ask"]}</p>' + reveal("Ce que vous auriez dû voir", F["a"])
+            + f'<div class="figwrap"><iframe data-fig="figure/" title="{esc(F.get("label", "Figure interactive"))}" loading="lazy"></iframe></div>')
+    n = 4 if (fig and L.get("fig")) else 3
+    ex = L["explain"]
+    box("l-say", f"{n} · Reformuler", "Expliquez-le avec vos mots",
+        f'<p class="q">{ex["q"]}</p><p>Dites-le à voix haute ou écrivez-le, sans relire. Puis comparez.</p>' + reveal("Une explication modèle", ex["a"]))
+    qz = "".join(
+        f'<div class="qz" data-why="{esc(q["why"])}"><p class="q">{i+1}. {q["q"]}</p><div class="opts">'
+        + "".join(f'<button type="button" data-ok="{1 if ok else 0}" data-fb="{esc(fb)}">{t}</button>' for t, ok, fb in mix(q["opts"], p["id"] + str(i)))
+        + '</div><p class="fb" aria-live="polite"></p></div>' for i, q in enumerate(L["quiz"]))
+    box("l-quiz", f"{n+1} · S’entraîner", "Questions façon examen",
+        '<p>Une seule réponse par question ; l’explication s’affiche dès que vous choisissez.</p>'
+        + f'<div class="quiz">{qz}</div><p class="score" aria-live="polite"></p>')
+    box("l-traps", f"{n+2} · Éviter", "Les pièges classiques",
+        '<ul class="traps">' + "".join(f"<li>{t}</li>" for t in L["traps"]) + "</ul>")
+    cards = "".join(f'<button type="button" aria-pressed="false"><span class="s">Carte {i+1}</span><span class="f"><b>{r}</b></span><span class="b">{v}</span></button>'
+                    for i, (r, v) in enumerate(L["cards"]))
+    box("l-cards", f"{n+3} · Retenir", "Cartes mémoire",
+        '<p>Cherchez la réponse de tête, puis retournez la carte. Revenez-y demain et dans une semaine.</p>' + f'<div class="cards">{cards}</div>'
+        + '<h3 style="margin-top:22px">Vous maîtrisez la notion si vous savez…</h3><ul class="check">' + "".join(f"<li>{c}</li>" for c in L["check"]) + "</ul>")
+    return (f'<section class="band sec learn"><div class="wrap"><h2>Apprendre pas à pas</h2>'
+            f'<p class="lead">{L.get("intro", "Prédire, comprendre, manipuler, reformuler, s’entraîner, retenir : comptez une vingtaine de minutes.")}</p>'
+            f'<nav class="lnav" aria-label="Étapes du parcours">{"".join(nav)}</nav><div class="lp">{"".join(parts)}</div></div></section>'
+            f'<script src="../../../assets/learn.js" defer></script>')
+
 def link(p, rel, label):
     return f'<a href="{rel}{p["path"]}/index.html">{label}</a>'
 
 tpl = rd("template.html")
-def render(p, R, crumb, prev, nxt, below):
-    out = tpl
+def render(p, R, crumb, prev, nxt, below, notion=""):
+    out = tpl.replace("<body>", f'<body data-notion="{notion}">' if notion else "<body>")
     for k, v in dict(TITLE=p["short"], DESC=html.escape(p["card"]), ACC=p["acc"], R=R, CRUMB=crumb,
                      PREV=prev, NXT=nxt, H1=p["h1"], LEAD=p["lead"], BELOW=below).items():
         out = out.replace("{" + ("NEXT" if k == "NXT" else k) + "}", v)
@@ -138,7 +198,7 @@ for p in NOTIONS:
     prev = (link(sib[i-1], R, "← " + sib[i-1]["short"]) if i else link(par, R, "← " + par["kind"]))
     nxt = link(sib[i+1], R, sib[i+1]["short"] + " →") if i + 1 < len(sib) else link(par, R, "Retour à la " + par["kind"].lower() + " →")
     crumb = f'<a href="../index.html">{par["kind"]} · {par["short"]}</a> › Notion'
-    render(p, R, crumb, prev, nxt, rd(p["id"] + ".html"))
+    render(p, R, crumb, prev, nxt, learn_html(p) + rd(p["id"] + ".html"), notion=p["id"])
 
 # accueil
 sec = [p for p in PAGES if p["kind"].startswith("Section")]
