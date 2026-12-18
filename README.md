@@ -14,6 +14,8 @@ Site en ligne : https://joseline25.github.io/pca-revision-anime/
 | Bonus formation : Cymbal ColdChain | `cas/coldchain` |
 | 20 notions (GKE, Cloud Storage, IAM, bases de données, réseaux…), rangées dans leur section | `sections/sN/<notion>` |
 
+Chaque page notion a aussi un parcours **Apprendre pas à pas** sous la scène 3D : une prédiction avant de lire, quatre étapes avec une question à vérifier, une reformulation, un quiz de quatre questions façon examen avec explication immédiate, les pièges classiques et des cartes mémoire. Six notions (GKE, Cloud Storage, Load balancing, VPN HA, IAM, Pub/Sub) ont en plus une **figure interactive** : une machine isométrique dont le mécanisme explique la notion.
+
 Chaque page a un curseur **Vitesse** (0,25× à 2×) qui règle les animations et la visite guidée ; le réglage est mémorisé dans le navigateur.
 
 ## Organisation du code
@@ -23,6 +25,9 @@ Chaque page a un curseur **Vitesse** (0,25× à 2×) qui règle les animations e
 - `src/<page>.js` : la scène d’une page (`STEPS`, `SCEN`, `VIEWS`, `build`, `onScen`, `tick`).
 - `src/<page>.html` : le contenu sous la scène (tableaux, chiffres).
 - `src/template.html`, `src/home.html` : gabarits.
+- `src/learn/*.py` : le contenu des parcours « Apprendre pas à pas » (dictionnaire `LEARN`, une entrée par notion).
+- `src/fig/<notion>/build.mjs` : les figures interactives, générées dans `sections/…/<notion>/figure/` (thèmes clair et sombre). `src/fig/build-all.sh` les reconstruit ; il faut Node et le kit du skill Anatomy (variable `ANATOMY_SKILL`).
+- `assets/learn.js` : quiz, cartes mémoire et intégration des figures.
 - `src/build.py` : génère toutes les pages.
 
 ## Modifier ou ajouter une page

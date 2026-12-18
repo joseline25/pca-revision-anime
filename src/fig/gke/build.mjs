@@ -232,6 +232,7 @@ const CSS = `<style>
 @media (prefers-reduced-motion:reduce){.gk-led[data-tone="mid"] circle{animation:none;opacity:.6}}
 .iso-stage{outline:none;touch-action:pan-y}
 .iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+@media (max-width:560px){.iso-plate{padding-top:62px!important;padding-bottom:96px!important}.iso-plate-corner[data-corner="title"]{top:16px;left:0;right:0;white-space:normal;line-height:1.35}.iso-plate-corner[data-corner="readout"]{white-space:normal;left:0;text-align:right;line-height:1.35}.iso-plate-corner[data-corner="hint"]{bottom:44px!important}}
 </style>`;
 
 const live = `

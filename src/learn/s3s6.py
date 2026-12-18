@@ -24,6 +24,12 @@ LEARN = {
        q="Un pipeline GitHub Actions doit déployer sur Google Cloud. Faut-il une clé de compte de service ?",
        a="Non : la <b>fédération d’identité de charge de travail</b> échange le jeton GitHub contre des identifiants courts."),
  ],
+ fig=dict(
+  title="La tour à quatre étages",
+  intro="Chaque étage est un niveau de la hiérarchie : ressource en bas (un point gravé), puis projet, dossier, organisation en haut (quatre points). Un plot sur un étage est une liaison qui accorde la permission ; un volet dressé est une stratégie de refus. La carte est la requête ; le curseur lit la tour et la barrière s’ouvre ou non.",
+  ask="Avant de toucher : dans le scénario 4, le rôle est accordé sur le dossier et un refus est posé sur le projet. La barrière se lève-t-elle ? Et dans le scénario 5, avec un rôle sur l’organisation seulement ?",
+  a="Scénario 4 : <b>non</b>. Le refus est évalué avant les autorisations : peu importe que le dossier accorde le rôle. Scénario 5 : <b>oui</b>. Une liaison sur l’organisation s’hérite jusqu’à la ressource ; un seul plot, à n’importe quel étage au-dessus, suffit.",
+  label="Figure interactive : héritage IAM et stratégies de refus"),
  explain=dict(
   q="Expliquez comment Google Cloud décide si une requête est autorisée, du début à la fin.",
   a="Il identifie d’abord le principal. Il regarde ensuite les stratégies de refus applicables : si l’une refuse la permission, c’est terminé. Sinon, il réunit toutes les stratégies d’autorisation de la ressource et de ses parents (projet, dossiers, organisation) : si l’un des rôles accordés contient la permission, et que ses conditions sont remplies, l’accès est accordé."),
