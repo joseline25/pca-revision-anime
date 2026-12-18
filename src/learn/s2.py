@@ -172,6 +172,12 @@ LEARN = {
        q="Un traitement nocturne de deux heures, sans requête HTTP, doit tourner chaque jour. Que choisir ?",
        a="Un <b>job Cloud Run</b> déclenché par Cloud Scheduler."),
  ],
+ fig=dict(
+  title="Les guichets à la demande",
+  intro="Chaque guichet est une instance du service, avec quatre places sur le dessus : une par tranche de 20 requêtes simultanées, soit la concurrence par défaut de 80. Chaque requête dure 0,2 s. Un guichet neuf monte de son emplacement et clignote pendant son démarrage à froid ; le bac devant reçoit les requêtes qui attendent. La molette règle le trafic, l’interrupteur le minimum d’instances.",
+  ask="Avant de toucher : à 1 100 req/s, combien d’instances faut-il ? Que se passe-t-il pendant les secondes où elles démarrent ? Et à quoi sert l’interrupteur quand le trafic retombe à zéro ?",
+  a="1 100 × 0,2 = 220 requêtes simultanées, donc <b>3 instances</b> de 80. Celles qui démarrent ne servent rien tant qu’elles ne sont pas prêtes : les requêtes <b>attendent</b> (c’est la latence du démarrage à froid). Sans trafic, les instances s’arrêtent jusqu’à zéro ; avec un <b>minimum d’instances</b> à 1, une reste au chaud et le premier pic n’attend pas, au prix d’une instance payée en permanence.",
+  label="Figure interactive : concurrence, démarrage à froid et minimum d’instances sur Cloud Run"),
  explain=dict(
   q="Expliquez à un collègue ce que signifie « concurrence = 80 » et en quoi c’est différent de « 80 requêtes par seconde ».",
   a="La concurrence est le nombre de requêtes traitées <i>en même temps</i> par une instance. Si chaque requête dure 100 ms, une instance à 80 de concurrence peut servir jusqu’à 800 requêtes par seconde ; si elle dure 2 s, seulement 40. Baisser la concurrence (jusqu’à 1) isole les requêtes mais multiplie les instances."),
